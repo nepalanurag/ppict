@@ -49,7 +49,7 @@ def test_mean_point_estimate_matches_reference_implementation():
     for lam in (0.0, 0.5, 1.0, None):
         mine = ppi_mean_pointestimate(y, f_lab, f_unl, lam=lam)
         theirs = ppi_py.ppi_mean_pointestimate(y, f_lab, f_unl, lam=lam)
-        assert mine == pytest.approx(float(theirs), rel=1e-10, abs=1e-12), f"lam={lam}"
+        assert mine == pytest.approx(float(np.asarray(theirs).ravel()[0]), rel=1e-10, abs=1e-12), f"lam={lam}"
 
 
 def test_mean_ci_matches_reference_implementation():
