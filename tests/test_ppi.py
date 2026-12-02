@@ -57,8 +57,8 @@ def test_mean_ci_matches_reference_implementation():
     for lam in (0.0, 0.3, 1.0, None):
         lo, hi, used = ppi_mean_ci(y, f_lab, f_unl, lam=lam, alpha=0.05)
         lo_r, hi_r = ppi_py.ppi_mean_ci(y, f_lab, f_unl, alpha=0.05, lam=lam)
-        assert lo == pytest.approx(float(lo_r), rel=1e-9, abs=1e-12), f"lam={lam}"
-        assert hi == pytest.approx(float(hi_r), rel=1e-9, abs=1e-12), f"lam={lam}"
+        assert lo == pytest.approx(float(np.asarray(lo_r).ravel()[0]), rel=1e-9, abs=1e-12), f"lam={lam}"
+        assert hi == pytest.approx(float(np.asarray(hi_r).ravel()[0]), rel=1e-9, abs=1e-12), f"lam={lam}"
 
 
 def test_tuned_lambda_matches_reference_tuning_rule():
