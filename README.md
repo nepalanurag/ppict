@@ -1,3 +1,5 @@
+[![CI](https://github.com/nepalanurag/ppict/actions/workflows/ci.yml/badge.svg)](https://github.com/nepalanurag/ppict/actions/workflows/ci.yml)
+
 # ppict
 
 Prediction-powered covariate adjustment for randomized clinical trials, with a
