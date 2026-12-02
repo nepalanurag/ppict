@@ -479,7 +479,7 @@ def ate_lasso_adjusted(
     design = np.column_stack([t.astype(float), X])
     pipe = make_pipeline(
         StandardScaler(with_mean=True),
-        LassoCV(cv=cv, random_state=seed, max_iter=5000, n_alphas=50),
+        LassoCV(cv=cv, random_state=seed, max_iter=5000),
     )
     with np.errstate(all="ignore"):
         pipe.fit(design, y)
